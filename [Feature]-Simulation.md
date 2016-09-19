@@ -31,7 +31,7 @@ EditorPanel.java contains a ServiceMethod to invoke the simulatable Resource's m
 
 ```
 
-## ProcessEditor is a simulatable editor
+## ProcessEditor.java is a simulatable editor
 
 ```
 
@@ -70,5 +70,41 @@ public class ProcessEditor extends ProcessModeler implements IEditor<ProcessDefi
 ## ProcessMap.java
 
 ProcessMap.java provides a starting user input form for new process instance and run process definitions as simulation instances. 
+
+
+## SocialBPMInitActivityFilter.java marks the instances as simulations
+
 After instantiating a new simulation instance, mark the instances isSim = 1 in the database table bpm_procinst so that they can be distinguished with regular instances.
+
+
+```
+
+package org.uengine.social;
+
+
+public class SocialBPMInitActivityFilter implements SensitiveActivityFilter, Serializable {
+
+...
+
+    @Override
+    public void onEvent(Activity activity, ProcessInstance instance, String eventName, Object payload) throws Exception {
+
+        // mark isSim = 1 if the process is simulation process
+        if(instance instanceof EJBProcessInstance){
+            EJBProcessInstance ejbProcessInstance = (EJBProcessInstance) instance;
+
+            if(ejbProcessInstance.getProcessInstanceDAO().getMainInstId()==null && "instance.beforeStart".equals(eventName)){
+
+                if(instance.getName().startsWith("[Test]")){
+                    ejbProcessInstance.getProcessInstanceDAO().set("isSim", 1);
+                }
+            }
+        }
+        
+        
+    }
+}
+
+```
+
 
