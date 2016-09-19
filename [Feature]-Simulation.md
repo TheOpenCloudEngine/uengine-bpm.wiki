@@ -1,7 +1,7 @@
 # Simulation Feature
 
 ## EditorPanel.java
-EditorPanel.java contains a ServiceMethod to invoke the simulatable Resource's method simulate
+EditorPanel.java contains a ServiceMethod to invoke the simulatable Editor's method simulate()
 
 ```
 
@@ -106,5 +106,10 @@ public class SocialBPMInitActivityFilter implements SensitiveActivityFilter, Ser
 }
 
 ```
+
+
+## ProcessEditor.java 
+
+Check whether the existing running simulation instance and if exists, shows the existing simulation view instead showing the new instance form.
 
 
