@@ -532,3 +532,20 @@ org_uengine_modeling_RelationView.prototype = {
 };
 
 ```
+
+## [Issue] RelationView 와 OpenGraph 이벤트와의 충돌
+
+한번 RelationView 의 설정창이 열린 이후에 설정창이 다시 열리지 않는 오류가 발생함. OpenGraph 가 요소에 대한 label 편집 기능을 위하여 더블클릭 이벤트를 가로채서 stopImmediateEvent 를 해버리기 때문임. label 편집 기능을 옵션을 혹은 override 하여 잠시 죽여두는것이 방법일듯..
+
+### index.html
+```
+...
+
+OG.handler.EventHandler.prototype = {
+	
+	enableEditLabel: function (element) {
+        //disabling label editing	    
+	}
+};
+
+```
