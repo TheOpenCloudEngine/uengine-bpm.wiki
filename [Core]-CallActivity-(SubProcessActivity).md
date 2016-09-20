@@ -179,7 +179,9 @@ public class ParameterContext implements Serializable , ContextAware{
 
 ### ParameterContextArgumentFace.java
 
-ParameterContextArgumentFace 는 ParameterContext 의 argument 를 입력할 때 셀렉트박스로 UI 를 만들어준다. argument 리스트는 선택된 프로세스 정의에 따라 달라지므로, loadOptions 메서드를 구현해주어 해당 목록을 selectBox 가 열릴때 동적으로 구성하도록 만들어주었다. 이 때 아규먼트로 Activity 와 ISession 을 가져오는데, 현재 화면에 설정값으로 열려진 Activity (SubProcessActivity 혹은 SubActivity 중 하나 일 것이다) 를 AutowiredFromClient 해야 하고, ISession을 같이 가져오는 이유는 Codi SNS Framework 에선 payload 에 Session 이 있어야 현재 로그인한 태넌트 정보 (유저정보를 포함한) 의 정보를 얻어와서 어떤 태넌트인지를 식별할 수 있기 때문에 (태넌트를 식별해야지만 정확히 어떤 위치에 프로세스 정의를 읽어야 할지 알 수 있다) 같이 포함하여 Autowire from client 한다.
+ParameterContextArgumentFace 는 ParameterContext 의 argument 를 입력할 때 셀렉트박스로 UI 를 만들어준다. argument 리스트는 선택된 프로세스 정의에 따라 달라지므로, loadOptions 메서드를 구현해주어 해당 목록을 selectBox 가 열릴때 동적으로 구성하도록 만들어주었다. 
+[참고 :  SelectBox 컴포넌트](https://github.com/TheOpenCloudEngine/metaworks/wiki/%EC%B0%B8%EA%B3%A0%EA%B0%92-Select-Box-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+이 때 아규먼트로 Activity 와 ISession 을 가져오는데, 현재 화면에 설정값으로 열려진 Activity (SubProcessActivity 혹은 SubActivity 중 하나 일 것이다) 를 AutowiredFromClient 해야 하고, ISession을 같이 가져오는 이유는 Codi SNS Framework 에선 payload 에 Session 이 있어야 현재 로그인한 태넌트 정보 (유저정보를 포함한) 의 정보를 얻어와서 어떤 태넌트인지를 식별할 수 있기 때문에 (태넌트를 식별해야지만 정확히 어떤 위치에 프로세스 정의를 읽어야 할지 알 수 있다) 같이 포함하여 Autowire from client 한다.
 
 ```
 package org.uengine.kernel.face;
