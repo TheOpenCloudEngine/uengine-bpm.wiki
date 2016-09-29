@@ -101,7 +101,19 @@ HumanActivity(1) ---> |  HumanActivity(2) |
 - var1:  String
 ```
 
-### 관련 DB table
+## HumanActivity(1) 의 멀티플 값 입력 동작
+
+![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14435147_10208006881755490_4354106239963251741_o.jpg)
+
+## SubProcess 의 분배
+
+SubProcess 의 분배에 의한 각 HumanActivity(2) 의 input 값의 배분 결과
+![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14435394_10208006873475283_6008085934586950820_o.jpg)
+
+그리고 그 중 하나의 HumanActivity(2) 를 선택했을때 해당 ExecutionScope 의 값만을 얻어온 결과
+![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14444611_10208006875315329_620981791788451524_o.jpg)
+
+### 위의 관련 DB table
 
 bpm_worklist. execscope 에 SubActivity 내에 발생한 HumanActivity 들이 있다면, 워크아이템을 열거나 완료시에 어떤 ExecutionScope 에서 이들을 실행해야 할지를 저장해 놓는다. 
 
@@ -248,9 +260,19 @@ createFullKey 에서 얻은 값이 executionScope 에 따라 variable ht key를 
 #### [!] 그러므로 메인의 값이 자꾸 넘어가는 경우라면, SubProcess 의 variable binding이 되었는지부터 확인해야 한다. 
 #### [!] Sub 에 Sub 가 포함된 경우라면, main 으로만 거슬러 가는것이 유효한가? Sub 의 직상위 Main의 값을 찾아봐야 하는거 아닌가? —> 추후문제해결필요
 
+## CallActivity 를 연결한 예제
+
+기존 
+
+```
+                     +------- Sub -------+
+HumanActivity(1) ---> |  HumanActivity(2) |
+                      +-------------------+
 
 
-# Example Process Source
+```
+
+# Source .process file of this Example Process
 
 ```
 <org.uengine.kernel.ProcessDefinition>
