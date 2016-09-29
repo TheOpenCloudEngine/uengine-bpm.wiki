@@ -286,7 +286,8 @@ CreateMultipleValueActivity ---> |  DataInputActivity  |
                                  |                     |
                                  +---------------------+
 
-변수선언:  var1: String
+- 변수선언:  
+  var1: String
 
 - CreateMultipleValueActivity(1) 의 선언
   outValue: var1
@@ -298,7 +299,7 @@ CreateMultipleValueActivity ---> |  DataInputActivity  |
   HumanActivity 를 통한 예제와 동일한 설정
 
 ```
-# CreateMultipleValueActivity.java
+### CreateMultipleValueActivity.java
 ```
 
 public class CreateMultipleValueActivity extends DefaultActivity {
@@ -328,7 +329,7 @@ public class CreateMultipleValueActivity extends DefaultActivity {
 
 ```
 
-# DataInputActivity.java
+### DataInputActivity.java
 
 ```
 
