@@ -344,14 +344,32 @@ public class DataInputActivity extends DefaultActivity {
 
     @Override
     protected void executeActivity(final ProcessInstance instance) throws Exception {
-       getOutValue().set(instance, "", "output of " + instance.getName() + ":" + getInputValue());              super.executeActivity(instance);
+       getOutValue().set(instance, "", "output of " + getInputValue());
+        super.executeActivity(instance);
     }
 
 }
 
 
 ```
-이렇게 하면 멀티플로 발생한 각 브랜치의 변경값이 메인프로세스 변수값에도 반영된다.
+이렇게 하면 멀티플로 발생한 각 브랜치의 변경값이 메인프로세스 변수값에도 반영되어, main 의 process 변수값은 아래와 같이 된다:
+
+```
+output of a
+output of b
+output of c
+```
+
+
+
+
+
+
+
+
+
+
+
 
 
 # Source .process file of this Example Process
