@@ -2,6 +2,8 @@
 
 서브프로세스는 프로세스 내의 어떤 구역을 정해서 구역 내의 액티비티들을 멀티플인스턴스로 여러번 실행할 수 있도록 해준다. 멀티플 인스턴스가 발생한 구역내에서의 변수값은 쪼개져서 내부의 영역에 전달 될 수 있다. 
 
+![Example Multiple Instances Process](https://scontent-icn1-1.xx.fbcdn.net/t31.0-0/p480x480/14444618_10208006861474983_7586797608546107236_o.jpg)
+
 ## initiateSubProcess
 ## transferValues:  variable binding 값이 있다면, 각 executionScope 에 따른 변수 참조를 넣게 된다. 
 
