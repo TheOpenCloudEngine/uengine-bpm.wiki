@@ -265,11 +265,11 @@ createFullKey 에서 얻은 값이 executionScope 에 따라 variable ht key를 
 기존 uEngine 3.x 와의 큰 차이점 중 하나는 SubProcess 와 CallActivity 의 구분이다. 기존에는 멀티플 인스턴스를 구성하기 위해서는 필수적으로 프로세스 정의를 쪼개어 나누어야만 했다. 즉, SubProcess와 CallActivity 는 하나였다. uEngine5 는 BPMN 2.0 을 지원하게 되면서 이 둘을 분리하여 하나의 프로세스 정의 내에 여러개의 멀티플 인스턴스 블록을 구성할 수 있게 되었다. 그로인해 오해려 불편해진 점도 있는데, CallActivity (uEngine 3.x 의 SubProcessActivity) 기능과 Multiple Instance 를 한번에 구성하고 싶다면 둘을 조합하여 구성해야 한다는 점이다. 아래의 예제는 이러한 구성을 보여준다.
 
 ```
-                      +---------------- Sub -----------------+
-                      |                                      |
-HumanActivity(1) ---> |  HumanActivity(2) ---> CallActivity  |
-                      |                                      |
-                      +--------------------------------------+
+                      +------ Sub -----+
+                      |                |
+HumanActivity(1) ---> |  CallActivity  |
+                      |                |
+                      +----------------+
 
 ```
 아래 그림은 실행한 결과 시뮬레이션 화면이다
