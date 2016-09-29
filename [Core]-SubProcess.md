@@ -276,6 +276,84 @@ HumanActivity(1) ---> |  CallActivity  |
 ![](https://scontent-icn1-1.xx.fbcdn.net/v/t1.0-9/s851x315/14470449_10208006885275578_8384993588623172797_n.jpg?oh=5c63ddaf86f0cc2112d757f57053528d&oe=5873974C)
 
 
+## Custom Activity 를 통한 멀티플 값의 생성과 각 분기의 값 전달 및 반영
+
+앞서의 예제는 HumanActivity 를 통하여 멀티플 값을 입력 받고, 이를 HumanActivity 각자가 받아들여 반영할 수 있도록 된 예제이다. 이를 커스텀 액티비티를 통하여 값을 입력, 배분, 반영 하는 예제를 구현한 경우의 예제는 아래와 같다.
+```
+                                 +-------- Sub --------+
+                                 |                     |
+CreateMultipleValueActivity ---> |  DataInputActivity  |
+                                 |                     |
+                                 +---------------------+
+
+변수선언:  var1: String
+
+- CreateMultipleValueActivity(1) 의 선언
+  outValue: var1
+
+- DataInputActivity 의 선언
+  outValue: var1
+
+- Sub 의 선언
+  HumanActivity 를 통한 예제와 동일한 설정
+
+```
+# CreateMultipleValueActivity.java
+```
+
+public class CreateMultipleValueActivity extends DefaultActivity {
+
+    ProcessVariable outValue;
+        public ProcessVariable getOutValue() {
+            return outValue;
+        }
+        public void setOutValue(ProcessVariable outValue) {
+            this.outValue = outValue;
+        }
+
+    @Override
+    protected void executeActivity(final ProcessInstance instance) throws Exception {
+
+        ProcessVariableValue pvv = new ProcessVariableValue();
+        pvv.setValue("a");
+        pvv.setValue("b");
+        pvv.setValue("c");
+        
+        getOutValue().set(instance, "", pvv);
+
+        super.executeActivity(instance);
+    }
+
+}
+
+```
+
+# DataInputActivity.java
+
+```
+
+public class DataInputActivity extends DefaultActivity {
+
+    ProcessVariable outValue;
+        public ProcessVariable getOutValue() {
+            return outValue;
+        }
+        public void setOutValue(ProcessVariable outValue) {
+            this.outValue = outValue;
+        }
+
+    @Override
+    protected void executeActivity(final ProcessInstance instance) throws Exception {
+       getOutValue().set(instance, "", "output of " + instance.getName() + ":" + getInputValue());              super.executeActivity(instance);
+    }
+
+}
+
+
+```
+이렇게 하면 멀티플로 발생한 각 브랜치의 변경값이 메인프로세스 변수값에도 반영된다.
+
+
 # Source .process file of this Example Process
 
 ```
