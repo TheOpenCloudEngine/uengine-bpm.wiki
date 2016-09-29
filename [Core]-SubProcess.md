@@ -289,7 +289,7 @@ CreateMultipleValueActivity ---> |  DataInputActivity  |
 - 변수선언:  
   var1: String
 
-- CreateMultipleValueActivity(1) 의 선언
+- CreateMultipleValueActivity 의 선언
   outValue: var1
 
 - DataInputActivity 의 선언
