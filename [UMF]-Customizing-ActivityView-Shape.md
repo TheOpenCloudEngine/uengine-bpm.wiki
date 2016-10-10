@@ -1,0 +1,71 @@
+## Step 1:  Implement a IElement and extends associated view components
+
+프로세스 모델러의 경우인 Activity, ActivityView, ActivityView.ejs.js 를 예제로 보자
+
+### Activity.java
+```
+public abstract class Activity implements IElement, Validatable, java.io.Serializable, Cloneable, ContextAware, IIntegrityElement{
+...
+}
+```
+
+### ActivityView.java
+```
+public class ActivityView extends ElementView {
+...
+}
+```
+
+### ActivityView.ejs
+ActivityView 는 ElementView.ejs.js 를 상속한다.
+```
+
+var org_uengine_kernel_view_ActivityView = function(objectId, className){
+
+	org_uengine_modeling_ElementView.apply(this, new Array(objectId, className));
+
+    ... additional implementations goes here ....
+
+}
+extend(org_uengine_kernel_view_ActivityView, "org_uengine_modeling_ElementView");
+
+```
+
+### 예를 들어 ActivityView 의 왼쪽 상단에 아이콘 표시하기
+Activity class 명으로된 png 이미지를 왼쪽 상단에 표시한다고 하면,
+
+```
+
+var org_uengine_kernel_view_ActivityView = function(objectId, className){
+
+	org_uengine_modeling_ElementView.apply(this, new Array(objectId, className));
+
+ 
+	//draw task image
+	{
+		var me = this.canvas._RENDERER, rElement = me._getREleById(OG.Util.isElement(this.element) ? this.element.id : this.element),
+			geometry = rElement ? rElement.node.shape.geom : null,
+			envelope, _upperLeft, _bBoxRect, _rect, _rect1,
+			_size = me._CONFIG.COLLAPSE_SIZE,
+			_hSize = _size / 2;
+
+		_rect1 = this._getREleById(rElement.id + OG.Constants.TASKTYPE_SUFFIX);
+		if (_rect1) {
+			this._remove(_rect1);
+		}
+
+		envelope = geometry.getBoundary();
+		_upperLeft = envelope.getUpperLeft();
+
+		_rect1 = this._PAPER.image("resources/images/symbol/WebService.png", _upperLeft.x + 5, _upperLeft.y + 5, 20, 20);
+
+		me._add(_rect1, rElement.id + OG.Constants.TASKTYPE_SUFFIX);
+		_rect1.insertAfter(rElement);
+		rElement.appendChild(_rect1);
+	}
+	//
+
+}
+extend(org_uengine_kernel_view_ActivityView, "org_uengine_modeling_ElementView");
+
+```
