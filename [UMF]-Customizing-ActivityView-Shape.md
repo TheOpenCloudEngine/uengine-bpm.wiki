@@ -31,7 +31,8 @@ extend(org_uengine_kernel_view_ActivityView, "org_uengine_modeling_ElementView")
 
 ```
 
-### 예를 들어 ActivityView 의 왼쪽 상단에 아이콘 표시하기
+## Step2: Inserting custom code where you wish
+예를 들어 ActivityView 의 왼쪽 상단에 아이콘 표시하기
 Activity class 명으로된 png 이미지를 왼쪽 상단에 표시한다고 하면,
 
 ```
