@@ -41,7 +41,10 @@ var org_uengine_kernel_view_ActivityView = function(objectId, className){
 
 	org_uengine_modeling_ElementView.apply(this, new Array(objectId, className));
 
- 
+	var modeler = mw3.getAutowiredObject('org.uengine.modeling.Modeler');
+	this.object.element.tracingTag = modeler.getFaceHelper().getTracingTag();
+
+
 	//draw task image
 	{
 		var me = this.canvas._RENDERER, rElement = me._getREleById(OG.Util.isElement(this.element) ? this.element.id : this.element),
@@ -58,7 +61,7 @@ var org_uengine_kernel_view_ActivityView = function(objectId, className){
 		envelope = geometry.getBoundary();
 		_upperLeft = envelope.getUpperLeft();
 
-		_rect1 = me._PAPER.image("resources/images/symbol/"+className+".png", _upperLeft.x + 5, _upperLeft.y + 5, 20, 20);
+		_rect1 = me._PAPER.image("resources/images/symbol/"+this.object.element.__className+".png", _upperLeft.x + 5, _upperLeft.y + 5, 20, 20);
 
 		me._add(_rect1, rElement.id + OG.Constants.TASKTYPE_SUFFIX);
 		_rect1.insertAfter(rElement);
