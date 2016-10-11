@@ -102,3 +102,19 @@ Symbol 에서도 액티비티 별 아이콘이 표시되어야 하므로, 아래
 
 
 ```
+
+
+# 위의 기능 테스트하기
+
+## DataInputActivity.java 가 있다고 가정한 이미지 명칭 및 경로
+
+```
+/project/uengine-custom/src/main/webapp/resources/images/symbol/com.abc.activitytype.DataInputActivity.png
+```
+
+## 이미지가 나타나지 않는 경우, 브라우저에서 다음 url을 확인한다
+
+```
+localhost:8080/resources/images/symbol/com.abc.activitytype.DataInputActivity.png
+```
+* context 가 / 라고 가정한 경우임.
