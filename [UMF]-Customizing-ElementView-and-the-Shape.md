@@ -117,4 +117,4 @@ Symbol 에서도 액티비티 별 아이콘이 표시되어야 하므로, 아래
 ```
 localhost:8080/resources/images/symbol/com.abc.activitytype.DataInputActivity.png
 ```
-* context 가 / 라고 가정한 경우임.
+* web-context 가 '/' 라고 가정한 경우임.
