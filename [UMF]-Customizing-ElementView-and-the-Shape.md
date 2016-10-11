@@ -73,3 +73,32 @@ var org_uengine_kernel_view_ActivityView = function(objectId, className){
 extend(org_uengine_kernel_view_ActivityView, "org_uengine_modeling_ElementView");
 
 ```
+
+
+## Symbol.ejs
+
+Symbol 에서도 액티비티 별 아이콘이 표시되어야 하므로, 아래와 같이 변경함.
+```
+
+<!--replace-->
+
+
+<table id="objDiv_<%=objectId%>">
+	<td width="50px">
+
+		<img src="resources/images/symbol/<%=value.elementClassName%>.png" title="<%=value.name%>"
+			 _shape_type="<%=value.shapeType%>"
+			 _shape_id="<%=value.shapeId%>"
+			 _width="<%=value.width%>"
+			 _height="<%=value.height%>"
+			 _viewclassname="<%=value.elementClassName%>"
+			 <%if(value.iconResizing){%>height="30"<%}%> align="left" valign="middle"/>
+	</td>
+	<td width="10px"></td>
+	<td>
+		<a href="#" data-toggle="tooltip" data-original-title="Process" title=""><%=value.name%></a>
+	</td>
+</table>
+
+
+```
