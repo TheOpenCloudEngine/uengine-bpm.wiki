@@ -126,3 +126,7 @@ var org_uengine_kernel_view_ActivityView = function(objectId, className){
 	}
 ...
 ```
+
+## Related Implementations
+
+1. https://github.com/TheOpenCloudEngine/uengine-bpm/commit/043f831f30eb8344c767953f36f66ccc519623f8
