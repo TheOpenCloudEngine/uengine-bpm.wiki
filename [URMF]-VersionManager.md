@@ -92,14 +92,19 @@ codi_versions/package/1.1/Model.process   <— package 의 1.1 버전의 위치
 
 ### 요청되는 resource path 에 대한 버전별 실제 위치를 리턴하는 로직은 아래와 같이 변형되면 된다.
 ```
+package org.uengine.modeling.resource;
+
 public class PackageVersionManager extends VersionManager{
 
     @Override
     protected String versionDirectoryOf() {
-        String[] pathElements = rootPath.split("/");
+
+        String[] pathElements = getRootPath().split("/");
+
         String appName = pathElements[0];
         String packageName = pathElements[1];
-        String versionPath = pathElements[0] + VERSION_DIR + "/" + pathElements[1];
+
+        String versionPath = appName + VERSION_DIR + "/" + packageName;
 
         return versionPath;
     }
