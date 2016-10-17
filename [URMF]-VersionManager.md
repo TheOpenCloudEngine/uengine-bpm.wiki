@@ -60,6 +60,7 @@ protected DefaultResource getProductionVersionInfo() {
 
     return productionInfoXML;
 }
+```
 
 ### 프로덕션 처리 - Version.makeAsProduction
 ```
