@@ -1,5 +1,10 @@
 # VersionManager
 
+## Class Members
+```
+[VersionManager.java] *- [Version.java]
+```
+
 버전의 구성은 major number 와 minor number 로 구성되고, 각기 majorVersionUp() 메서드와 minorVersionUp() 메서드에 의하여 1씩 증가한다. 
 ```
 major.minor
