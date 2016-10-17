@@ -81,3 +81,30 @@ public void makeAsProduction(@AutowiredFromClient VersionManager versionManager)
 }
 
 ```
+
+## package 별 version 관리 기능
+package 별로 별도 version 을 관리해야 하는 경우 다음과 같은 구조를 생각할 수 있다.
+```
+codi/package/Model.process   <— 현재 편집중인 위치
+codi_versions/package/1.1/Model.process   <— package 의 1.1 버전의 위치
+
+```
+
+### 요청되는 resource path 에 대한 버전별 실제 위치를 리턴하는 로직은 아래와 같이 변형되면 된다.
+```
+public class PackageVersionManager extends VersionManager{
+
+    @Override
+    protected String versionDirectoryOf() {
+        String[] pathElements = rootPath.split("/");
+        String appName = pathElements[0];
+        String packageName = pathElements[1];
+        String versionPath = pathElements[0] + VERSION_DIR + "/" + pathElements[1];
+
+        return versionPath;
+    }
+
+
+}
+
+```
