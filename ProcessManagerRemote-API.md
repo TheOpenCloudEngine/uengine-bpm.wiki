@@ -77,3 +77,9 @@ ProcessManagerRemote는 프로세스에 관련된 전반적인 기능의 집합�
 반환값     : ProcessInstance 객체를 반환한다.
 ```
 
+###public void executeProcess(String instanceId) throws RemoteException;
+```
+용도 해당 : instanceid의 procssInstance를 실행 개시한다.
+파라미터  : instanceId - instance의 ID값
+반환값    : 없음(void)
+```
