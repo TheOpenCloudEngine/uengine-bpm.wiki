@@ -9,27 +9,32 @@ ProcessManagerRemote는 프로세스에 관련된 전반적인 기능의 집합�
 
     @Transactional
     public void runProcess(Map<String, String> paramMap) throws Exception{
-//        this.run(paramMap);
-//    }
-//
-//    public void run(Map<String, String> paramMap) throws Exception{
-        //ProcessManagerRemote pm = MetaworksRemoteService.getComponent(ProcessManagerRemote.class);
-        //tenant setting
         String defId = paramMap.get("defId");
         String userId = paramMap.get("userId");
         String userName = paramMap.get("userName");
+        String processVariableValue = paramMap.get("pvv");
         new TenantContext(paramMap.get("tenantId"));
 
         String initInstId = "";
         ProcessInstance instance = null;
         try {
+            
+            // initializeProcess를 통해서 인스턴스 아이디를 생성한다.
             initInstId = pm.initializeProcess(defId);
+
+            // 생성된 아이디를 통해서 instance객체를 만든다.
             instance = pm.getProcessInstance(initInstId);
             if("1".equals(paramMap.get("isSim"))) {
+                // EJBProcessInstance로 캐스팅을 하면 BPM_PROCINST테이블의 컬럼에 접근할 수 있다.
+                // 이 로직은 리퀘스트에 담겨있는 시뮬레이션 여부를 담고 있는 isSim을 통해서
+                // BPM_PROCINST테이블의 isSim컬럼에 해당 값을 세팅하게 된다.
                 ((EJBProcessInstance)instance).getProcessInstanceDAO().set("isSim", Integer.valueOf(1));
+
+                // 인스턴스명을 설정한다.
                 instance.setName("[Test] "+instance.getName());
             }
 
+            // 롤매핑 설정
             RoleMapping roleMapping = RoleMapping.create();
             roleMapping.setName("Initiator");
             roleMapping.setEndpoint(userId);
@@ -40,13 +45,18 @@ ProcessManagerRemote는 프로세스에 관련된 전반적인 기능의 집합�
             EJBProcessInstance ejbProcessInstance = (EJBProcessInstance)instance;
             ejbProcessInstance.getProcessInstanceDAO().set("initEP", "1");
 
+            // pm객체에 위에 생성한 롤매핑을 인스턴스에 세팅한다.
             pm.putRoleMapping(initInstId, roleMapping);
             pm.setLoggedRoleMapping(roleMapping);
+ 
+            // 실제로 프로세스를 실행한다.
+            // 이때 실제 DB에 해당 값이 들어간다.            
             pm.executeProcess(initInstId);
+
+            // transaction
             pm.applyChanges();
         }catch (Exception e){
             e.printStackTrace();
         }
     }
-}
 ```
