@@ -63,9 +63,17 @@ ProcessManagerRemote는 프로세스에 관련된 전반적인 기능의 집합�
 
 ## Spec Description
 
-###public String initializeProcess(String defVerId, String instanceName) throws RemoteException;
+###public String initializeProcess(String defVerId) throws RemoteException;
 ```
-용도      : 해당 defVerId값의 프로세스 정의의 인스턴스를 발생시킴.
+용도      : procss를 초기화 한다.
 파라미터  : defVerId - definition version의 ID값
 반환값    : instance의 ID값
 ```
+
+###public ProcessInstance getProcessInstance(String instanceId) throws RemoteException;
+```
+용도 해당  : instanceId의 processInstace 객체를 얻어온다.
+파라미터   : instanceId – processInstance의 ID값
+반환값     : ProcessInstance 객체를 반환한다.
+```
+
