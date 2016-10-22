@@ -33,6 +33,12 @@ ProcessManagerRemote는 프로세스에 관련된 전반적인 기능의 집합�
                 // 인스턴스명을 설정한다.
                 instance.setName("[Test] "+instance.getName());
             }
+            
+            // instance ProcessVariable Setting
+            // spece uses Method : instance.set("프로세스 변수명", value);
+            instance.set("프로세스 변수명1", processVariableValue1);
+            instance.set("프로세스 변수명2", processVariableValue2);
+            // 스펙을 호출하면서 관련 변수값들을 세팅한다.
 
             // 롤매핑 설정
             RoleMapping roleMapping = RoleMapping.create();
