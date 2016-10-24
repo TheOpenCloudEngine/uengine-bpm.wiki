@@ -1,3 +1,5 @@
+# log.level
+
 if you give following setting:
 
 ```
@@ -37,4 +39,11 @@ there will be a log file in your GlobalContext.FILE_SYSTEM_PATH + "/log/" + getI
 		}
 
 
+```
+
+
+# multi-tenant
+Set the multi-tenant mode engine or not.
+```
+multi-tenant=true or false (default is true)
 ```
