@@ -12,3 +12,8 @@
  String scopeId = instance.getExecutionScopeContext().getExecutionScope()
  
 ```
+
+## 실행인스턴스가 시뮬레이션인지 아닌지
+```
+ instance.isSimulation()
+```
