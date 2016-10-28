@@ -89,3 +89,18 @@ ProcessManagerRemote는 프로세스에 관련된 전반적인 기능의 집합�
 파라미터  : instanceId - instance의 ID값
 반환값    : 없음(void)
 ```
+
+## FAQ
+
+### Production Version 으로 프로세스 정의 시작시키기
+
+```
+	@Autowired
+	VersionManager versionManager;
+
+...
+	versionManager.setAppName("codi");
+	String prodDefId = versionManager.getProductionResourcePath(defId);
+
+	processManager.initializeProcess(prodDefId);
+```
