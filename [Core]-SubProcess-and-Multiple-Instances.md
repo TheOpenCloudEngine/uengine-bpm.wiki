@@ -3,7 +3,7 @@
 
 서브프로세스는 프로세스 내의 어떤 구역을 정해서 구역 내의 액티비티들을 멀티플인스턴스로 여러번 실행할 수 있도록 해준다. 멀티플 인스턴스가 발생한 구역내에서의 변수값은 쪼개져서 내부의 영역에 전달 될 수 있다. 
 
-![Example Multiple Instances Process](https://scontent-icn1-1.xx.fbcdn.net/t31.0-0/p480x480/14444618_10208006861474983_7586797608546107236_o.jpg)
+![Example Multiple Instances Process](https://cloud.githubusercontent.com/assets/487999/25426297/9efa0a18-2aa9-11e7-8972-1672a18ccc15.jpg)
 
 ## initiateSubProcess
 ## transferValues:  variable binding 값이 있다면, 각 executionScope 에 따른 변수 참조를 넣게 된다. 
@@ -104,12 +104,12 @@ HumanActivity(1) ---> |  HumanActivity(2) |
 
 ## HumanActivity(1) 의 멀티플 값 입력 동작
 
-![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14435147_10208006881755490_4354106239963251741_o.jpg)
+![](https://cloud.githubusercontent.com/assets/487999/25426289/9c495206-2aa9-11e7-80da-044213e84487.jpg)
 
 ## SubProcess 의 분배
 
 SubProcess 의 분배에 의한 각 HumanActivity(2) 의 input 값의 배분 결과
-![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14435394_10208006873475283_6008085934586950820_o.jpg)
+![](https://cloud.githubusercontent.com/assets/487999/25426288/9c40f08e-2aa9-11e7-8517-78bfe27b6f2a.jpg)
 
 그리고 그 중 하나의 HumanActivity(2) 를 선택했을때 해당 ExecutionScope 의 값만을 얻어온 결과
 ![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14444611_10208006875315329_620981791788451524_o.jpg)
@@ -274,7 +274,7 @@ HumanActivity(1) ---> |  CallActivity  |
 
 ```
 아래 그림은 실행한 결과 시뮬레이션 화면이다
-![](https://scontent-icn1-1.xx.fbcdn.net/v/t1.0-9/s851x315/14470449_10208006885275578_8384993588623172797_n.jpg?oh=5c63ddaf86f0cc2112d757f57053528d&oe=5873974C)
+![](https://cloud.githubusercontent.com/assets/487999/25426287/9c172fce-2aa9-11e7-8602-c0a1af9da571.jpg)
 
 
 ## Custom Activity 를 통한 멀티플 값의 생성과 각 분기의 값 전달 및 반영
