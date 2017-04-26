@@ -109,10 +109,10 @@ HumanActivity(1) ---> |  HumanActivity(2) |
 ## SubProcess 의 분배
 
 SubProcess 의 분배에 의한 각 HumanActivity(2) 의 input 값의 배분 결과
-![](https://cloud.githubusercontent.com/assets/487999/25426288/9c40f08e-2aa9-11e7-8517-78bfe27b6f2a.jpg)
+![](https://cloud.githubusercontent.com/assets/487999/25426290/9c4ac366-2aa9-11e7-9996-782a5902a5d5.jpg)
 
 그리고 그 중 하나의 HumanActivity(2) 를 선택했을때 해당 ExecutionScope 의 값만을 얻어온 결과
-![](https://scontent-icn1-1.xx.fbcdn.net/t31.0-8/14444611_10208006875315329_620981791788451524_o.jpg)
+![](https://cloud.githubusercontent.com/assets/487999/25426288/9c40f08e-2aa9-11e7-8517-78bfe27b6f2a.jpg)
 
 ### 위의 관련 DB table
 
