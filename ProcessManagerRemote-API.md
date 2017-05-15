@@ -3,6 +3,9 @@ ProcessManagerRemote is the interface to invoke uEngine's APIs
 
 ## Spring example to invoke uEngine APIs
 ```
+@Component
+public class ProcessService{
+
     @Autowired
     @Qualifier("processManagerBeanForQueue")
     ProcessManagerRemote pm;  //Declare uEngine's API proxy.
@@ -35,6 +38,7 @@ ProcessManagerRemote is the interface to invoke uEngine's APIs
             pm.executeProcess(initInstId);
 
     }
+}
 ```
 
 ## API descriptions
